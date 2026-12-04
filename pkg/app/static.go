@@ -24,7 +24,7 @@ import (
 //
 // Note that app.wasm must still be built separately and put into the web
 // directory.
-func GenerateStaticWebsite(dir string, h *Handler, pages ...string) error {
+func GenerateStaticWebsite(dir string, h http.Handler, pages ...string) error {
 	if dir == "" {
 		dir = "."
 	}
