@@ -877,7 +877,7 @@ type httpResource struct {
 func (r httpResource) toLink() HTMLLink {
 	link := Link().Href(r.URL)
 	if r.CrossOrigin != "" {
-		link = link.CrossOrigin(strings.Trim(r.CrossOrigin, "true"))
+		link = link.CrossOrigin(strings.TrimPrefix(r.CrossOrigin, "true"))
 	}
 	return link
 }
@@ -885,7 +885,7 @@ func (r httpResource) toLink() HTMLLink {
 func (r httpResource) toScript() HTMLScript {
 	script := Script().Src(r.URL)
 	if r.CrossOrigin != "" {
-		script = script.CrossOrigin(strings.Trim(r.CrossOrigin, "true"))
+		script = script.CrossOrigin(strings.TrimPrefix(r.CrossOrigin, "true"))
 	}
 
 	switch r.LoadingMode {
