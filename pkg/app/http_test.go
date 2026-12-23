@@ -1622,6 +1622,12 @@ func TestHTTPResourceToLink(t *testing.T) {
 		require.Equal(t, "http://hello.world", link.(*htmlLink).attributes["href"])
 		require.Equal(t, "anonymous", link.(*htmlLink).attributes["crossorigin"])
 	})
+
+	t.Run("resource is converted to link with use-credentials", func(t *testing.T) {
+		link := parseHTTPResource("http://hello.world crossorigin=use-credentials").toLink()
+
+		require.Equal(t, "use-credentials", link.(*htmlLink).attributes["crossorigin"])
+	})
 }
 
 func TestHTTPResourceToScript(t *testing.T) {
@@ -1649,6 +1655,12 @@ func TestHTTPResourceToScript(t *testing.T) {
 		require.IsType(t, Script(), script)
 		require.Equal(t, "http://hello.world", script.(*htmlScript).attributes["src"])
 		require.Equal(t, "anonymous", script.(*htmlScript).attributes["crossorigin"])
+	})
+
+	t.Run("resource is converted to script with use-credentials", func(t *testing.T) {
+		script := parseHTTPResource("http://hello.world crossorigin=use-credentials").toScript()
+
+		require.Equal(t, "use-credentials", script.(*htmlScript).attributes["crossorigin"])
 	})
 
 	t.Run("resource is converted to script with defer loading", func(t *testing.T) {
